@@ -21,7 +21,7 @@ jobs:
           context: .
           push: true
           tags: |
-            ghcr.io/${{ github.repository_owner }}/wisecow:latest
-            ghcr.io/${{ github.repository_owner }}/wisecow:${{ github.sha }}
+            ghcr.io/harishganti2003/wisecow:latest
+            ghcr.io/harishganti2003/wisecow:${{ github.sha }}
       # Challenge CD: add a deploy job with your cluster kubeconfig stored as a
-      # GitHub secret (KUBECONFIG), then: kubectl set image deployment/wisecow wisecow=ghcr.io/${{ github.repository_owner }}/wisecow:latest
+      # GitHub secret (KUBECONFIG), then: kubectl set image deployment/wisecow wisecow=ghcr.io/harishganti2003/wisecow:latest
