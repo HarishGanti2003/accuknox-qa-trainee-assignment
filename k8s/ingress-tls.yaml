@@ -1,0 +1,21 @@
+# Challenge goal: TLS. Requires an ingress controller + cert-manager in the cluster.
+# Replace wisecow.example.com with a domain you control, then: kubectl apply -f k8s/ingress-tls.yaml
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: wisecow
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  ingressClassName: nginx
+  tls:
+    - hosts: [wisecow.example.com]
+      secretName: wisecow-tls
+  rules:
+    - host: wisecow.example.com
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service: {name: wisecow, port: {number: 80}}
